@@ -18,8 +18,8 @@
             </div>
 
             <div class="topbar-right">
-                <a href="#"> <i class="fas fa-user"></i> Đăng nhập</a>
-                <a href="#"> <i class="fas fa-user-plus"></i> Đăng ký</a>
+                <a href="login-form.html"> <i class="fas fa-user"></i> Đăng nhập</a>
+                <a href="register-form.html"> <i class="fas fa-user-plus"></i> Đăng ký</a>
                 <a href="#"> <i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
             </div>
         </div>
@@ -27,7 +27,7 @@
 
     <header>
         <div class="header-inner">
-            <a href="#" class="logo">
+            <a href="index.html" class="logo">
                 <div class="logo-icon"><i class="fas fa-bolt"></i></div>
                 <span class="logo-text">TN<span>AT</span></span>
             </a>
@@ -38,7 +38,7 @@
             </div>
 
             <div class="header-actions">
-                <a href="#" class="hdr-btn">
+                <a href="location.html" class="hdr-btn">
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Cửa hàng</span>
                 </a>
@@ -57,7 +57,7 @@
 
     <nav>
         <div class="nav-inner">
-            <div class="nav-item active"><i class="fas fa-home"></i> Trang chủ</div>
+            <div class="nav-item active"><i class="fas fa-home"></i><a href="index.html" style="color: #ffffff">Trang chủ</a></div>
             <div class="nav-item"><i class="fas fa-search"></i> Từ khóa được tìm kiếm nhiều nhất</div>
             <div class="nav-item"><i class="fas fa-shield-halved"></i> Chế độ bảo hành</div>
             <div class="nav-item"><i class="fas fa-refresh"></i> Thu cũ đổi mới</div>
@@ -102,7 +102,7 @@
                                 <div class="slide-price">Giảm còn 19.990.000đ</div>
                                 <button class="btn-buy">Mua ngay</button>
                             </div>
-                            <img class="slide-img" src="image/samsung-galaxy-s25-ultra.webp" alt="Samsung Galaxy S23 Ultra">
+                            <img class="slide-img" src="image/samsung-galaxy-s25-ultra.jpg" alt="Samsung Galaxy S23 Ultra">
                         </div>
                         
                         <div class="slide" style="background: linear-gradient(135deg, #1b5e20 0%, #388e3c 60%, #66bb6a 100%);">
@@ -187,7 +187,7 @@
                 </div>
                 <div class="brands-row" id="brandsRow">
                 <div class="brand-chip active" onclick="filterBrand('all')"><i class="fas fa-th"></i> Tất cả</div>
-                <div class="brand-chip" onclick="filterBrand('Apple')">🍎 Apple</div>
+                <div class="brand-chip" onclick="filterBrand('Apple')"><i class="fab fa-apple"></i> Apple</div>
                 <div class="brand-chip" onclick="filterBrand('Samsung')">📱 Samsung</div>
                 <div class="brand-chip" onclick="filterBrand('Xiaomi')">🔴 Xiaomi</div>
                 <div class="brand-chip" onclick="filterBrand('OPPO')">🟢 OPPO</div>
@@ -208,7 +208,85 @@
                     <div class="filter-tab" onclick="filterProducts('audio', this)">Tai nghe</div>
                 </div>
                 <div class="product-grid" id="productGrid"></div>
-            </div> </div> </main>
+            </div>
+        </div> 
+    </main>
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">TN<span style="color:#ffe082">AT</span></span>
+        <p>Hệ thống bán lẻ điện tử hàng đầu Việt Nam. Cam kết 100% hàng chính hãng, giá tốt nhất thị trường và dịch vụ hậu mãi tận tâm.</p>
+        <div class="footer-socials">
+          <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+          <div class="social-btn"><i class="fab fa-youtube"></i></div>
+          <div class="social-btn"><i class="fab fa-tiktok"></i></div>
+          <div class="social-btn"><i class="fab fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <ul>
+          <li>Tra cứu đơn hàng</li>
+          <li>Chính sách bảo hành</li>
+          <li>Hướng dẫn mua hàng</li>
+          <li>Trả góp 0%</li>
+          <li>Đổi trả trong 30 ngày</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Về TNAT</h4>
+        <ul>
+          <li>Giới thiệu</li>
+          <li>Hệ thống cửa hàng</li>
+          <li>Tuyển dụng</li>
+          <li>Tin tức công nghệ</li>
+          <li>Liên hệ hợp tác</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li><i class="fas fa-phone"></i> 1800-TNAT</li>
+          <li><i class="fas fa-envelope"></i> support@tnat.vn</li>
+          <li><i class="fas fa-clock"></i> 8:00 – 22:00 mỗi ngày</li>
+          <li><i class="fas fa-map-marker-alt"></i> TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 TNAT Electronics. Bảo lưu mọi quyền.</span>
+      <span>Điều khoản · Bảo mật · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <h3><i class="fas fa-shopping-cart"></i> Giỏ hàng của bạn</h3>
+      <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="cart-total">
+        <span>Tổng cộng:</span>
+        <span id="cartTotal">0₫</span>
+      </div>
+      <button class="btn-checkout" onclick="window.location.href='cart.html'" style="margin-bottom: 100px;">Đặt hàng ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCROLL TOP -->
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</div>
 
 </body>
 </html>

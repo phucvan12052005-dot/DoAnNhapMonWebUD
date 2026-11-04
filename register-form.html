@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNAT - Cửa hàng điện tử chính hãng</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-register.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <span><i class="fas fa-phone"></i> 1800-1234 (Miễn phí)</span>
+                <span><i class="fas fa-map-marker-alt"></i> 180 Cao lỗ, Quận 8, TP. HCM</span>
+            </div>
+
+            <div class="topbar-right">
+                <a href="login-form.html"> <i class="fas fa-user"></i> Đăng nhập</a>
+                <a href="register-form.html"> <i class="fas fa-user-plus"></i> Đăng ký</a>
+                <a href="#"> <i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <span class="logo-text">TN<span>AT</span></span>
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm Điện thoại, Laptop, Tai nghe..." id="searchInput"/>
+                <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <a href="location.html" class="hdr-btn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Cửa hàng</span>
+                </a>
+                <div class="hdr-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Giỏ hàng</span>
+                    <div class="cart-badge" id="cartBadge">0</div>
+                </div>
+                <a href="#" class="hdr-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Tài khoản</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-item active"><i class="fas fa-home"></i> Trang chủ</div>
+            <div class="nav-item"><i class="fas fa-search"></i> Từ khóa được tìm kiếm nhiều nhất</div>
+            <div class="nav-item"><i class="fas fa-shield-halved"></i> Chế độ bảo hành</div>
+            <div class="nav-item"><i class="fas fa-refresh"></i> Thu cũ đổi mới</div>
+            <div class="nav-item"><i class="fas fa-bolt" style="color: #ffe082;"></i> Flash sale</div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wrapper">
+            
+            <div class="promo-bar">
+                <div class="promo-item">
+                    <div class="promo-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <div class="promo-text">
+                        <strong>Giao hàng siêu tốc</strong>
+                        <span>Trong 2 giờ tại TP.HCM</span>
+                    </div>
+                </div>
+                <div class="promo-item">
+                    <div class="promo-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="promo-text">
+                        <strong>Bảo hành chính hãng</strong>
+                        <span>12 - 24 tháng tại trung tâm</span>
+                    </div>
+                </div>
+                <div class="promo-item">
+                    <div class="promo-icon"><i class="fas fa-undo"></i></div>
+                    <div class="promo-text">
+                        <strong>Đổi trả trong 30 ngày</strong>
+                        <span>Miễn phí nếu lỗi nhà sản xuất</span>
+                    </div>
+                </div>
+                <div class="promo-item">
+                    <div class="promo-icon"><i class="fas fa-credit-card"></i></div>
+                    <div class="promo-text">
+                        <strong>Trả góp 0%</strong>
+                        <span>Duyệt nhanh qua thẻ tín dụng</span>
+                    </div>
+                </div>
+            </div> 
+            <form action="" method="post">
+                <div class="register-layout">
+                    <a href="index.html"><i class="fas fa-arrow-left"></i> &nbsp; Quay lại trang chủ</a>
+                        <div class="register-form">
+                            <div class="register-form-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h2>Chào mừng bạn đến với TNAT!</h2>    
+                            <h4>Đăng ký tài khoản mới</h4>
+                            <table>
+                                <tr><td>Họ và tên</td></tr>
+                                <tr><td colspan="2"><input type="text" name="name" placeholder="Nhập họ và tên của bạn..." required></td></tr>
+                                <tr><td>Số điện thoại</td></tr>
+                                <tr><td colspan="2"><input type="text" name="phone" placeholder="Nhập số điện thoại..." required></td></tr>
+                                <tr><td>Địa chỉ email</td></tr>
+                                <tr><td colspan="2"><input type="text" name="email" placeholder="Nhập địa chỉ email..." required></td></tr>
+                                <tr><td >Mật khẩu</td><td class="forgot-pass"></td></tr>
+                                <tr><td colspan="2"><input type="password" name="password" placeholder="Tạo mật khẩu tối thiểu 6 ký tự..." required></td></tr>
+                                <tr><td >Xác nhận mật khẩu</td><td class="forgot-pass"></td></tr>
+                                <tr><td colspan="2"><input type="password" name="confirm_password" placeholder="Xác nhận mật khẩu..." required></td></tr>
+                                <tr><td colspan="2"><input type="checkbox"> Tôi đồng ý với các <a href="">điều khoản bảo mật & sử dụng</a> của TNAT</td></tr>
+                                <tr><td colspan="2"><button type="submit" class="btn-register">Đăng ký ngay</button></td></tr>
+                                <tr><td colspan="2" style="color: var(--text-sub); font-size: 14px; text-align: center; padding-top: 15px;">Hoặc đăng ký nhanh bằng</td></tr>
+                                <tr><td style="width: 50%;"><button type="submit" class="btn-google">Google</button></td><td ><button type="submit" class="btn-facebook">Facebook</button></td></tr>
+                                <tr><td colspan="2">Đã có tài khoản?<a href="login-form.html">Đăng nhập tại đây</a></td></tr>
+                            </table>               
+                            
+                    </div>
+                    
+
+                </div>
+            </form>
+        </div> 
+    </main>
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">TN<span style="color:#ffe082">AT</span></span>
+        <p>Hệ thống bán lẻ điện tử hàng đầu Việt Nam. Cam kết 100% hàng chính hãng, giá tốt nhất thị trường và dịch vụ hậu mãi tận tâm.</p>
+        <div class="footer-socials">
+          <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+          <div class="social-btn"><i class="fab fa-youtube"></i></div>
+          <div class="social-btn"><i class="fab fa-tiktok"></i></div>
+          <div class="social-btn"><i class="fab fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <ul>
+          <li>Tra cứu đơn hàng</li>
+          <li>Chính sách bảo hành</li>
+          <li>Hướng dẫn mua hàng</li>
+          <li>Trả góp 0%</li>
+          <li>Đổi trả trong 30 ngày</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Về TNAT</h4>
+        <ul>
+          <li>Giới thiệu</li>
+          <li>Hệ thống cửa hàng</li>
+          <li>Tuyển dụng</li>
+          <li>Tin tức công nghệ</li>
+          <li>Liên hệ hợp tác</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li><i class="fas fa-phone"></i> 1800-TNAT</li>
+          <li><i class="fas fa-envelope"></i> support@tnat.vn</li>
+          <li><i class="fas fa-clock"></i> 8:00 – 22:00 mỗi ngày</li>
+          <li><i class="fas fa-map-marker-alt"></i> TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 TNAT Electronics. Bảo lưu mọi quyền.</span>
+      <span>Điều khoản · Bảo mật · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <h3><i class="fas fa-shopping-cart"></i> Giỏ hàng của bạn</h3>
+      <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="cart-total">
+        <span>Tổng cộng:</span>
+        <span id="cartTotal">0₫</span>
+      </div>
+        <button class="btn-checkout">Đặt hàng ngay</button><button class="btn-checkout" onclick="window.location.href='cart.html'" style="margin-bottom: 100px;">Đặt hàng ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCROLL TOP -->
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</div>
+</body>
+</html>

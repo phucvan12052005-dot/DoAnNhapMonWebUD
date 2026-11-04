@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - TNAT</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <script src="main.js" defer></script>
+    <style>
+    /* =========================================================
+       CART PAGE STYLES
+    ========================================================= */
+
+    /* Page wrapper */
+    .cart-page-wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 20px 48px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+        padding: 14px 0 10px;
+        font-size: 13px;
+        color: var(--text-sub);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .breadcrumb a { color: var(--primary); }
+    .breadcrumb i { font-size: 10px; }
+
+    /* Page title */
+    .cart-page-title {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .cart-page-title::before {
+        content: '';
+        display: block;
+        width: 5px; height: 24px;
+        background: var(--primary);
+        border-radius: 3px;
+    }
+    .cart-item-count {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-sub);
+        background: var(--primary-light);
+        padding: 3px 12px;
+        border-radius: 20px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .cart-layout {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* ── LEFT PANEL ── */
+    .cart-left { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Section card */
+    .cart-card {
+        background: white;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        overflow: hidden;
+    }
+    .cart-card-head {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fafcff;
+    }
+    .cart-card-head h3 {
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .cart-card-head h3 i { color: var(--primary); }
+
+    /* Select-all row */
+    .select-all-row {
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-sub);
+        background: #f8fbff;
+    }
+    .select-all-row label { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+    /* Cart item row */
+    .citem {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+        position: relative;
+    }
+    .citem:last-child { border-bottom: none; }
+    .citem:hover { background: #fafcff; }
+
+    .citem-check { margin-top: 4px; flex-shrink: 0; }
+
+    .citem-img-wrap {
+        width: 88px; height: 88px;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fbff;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    .citem-img-wrap img {
+        max-width: 76px; max-height: 76px;
+        object-fit: contain;
+        transition: transform 0.2s;
+    }
+    .citem-img-wrap:hover img { transform: scale(1.07); }
+
+    .citem-info { flex: 1; min-width: 0; }
+    .citem-name {
+        font-size: 14px; font-weight: 600;
+        line-height: 1.45;
+        color: var(--text);
+        margin-bottom: 5px;
+        cursor: pointer;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .citem-name:hover { color: var(--primary); }
+
+    .citem-variant {
+        font-size: 12px;
+        color: var(--text-sub);
+        background: #f0f4ff;
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        margin-bottom: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .citem-price-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .citem-price {
+        font-size: 17px;
+        font-weight: 800;
+        color: #e53935;
+    }
+    .citem-price-old {
+        font-size: 12px;
+        color: #bbb;
+        text-decoration: line-through;
+    }
+    .citem-discount-tag {
+        font-size: 11px; font-weight: 700;
+        background: #ffeaea; color: #e53935;
+        padding: 2px 7px; border-radius: 4px;
+    }
+
+    /* Qty control */
+    .citem-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    .qty-control {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        user-select: none;
+    }
+    .qty-btn-pg {
+        width: 32px; height: 32px;
+        background: #f4f8ff;
+        border: none;
+        cursor: pointer;
+        font-size: 16px; font-weight: 700;
+        color: var(--primary-dark);
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.15s;
+    }
+    .qty-btn-pg:hover { background: var(--primary-light); }
+    .qty-input {
+        width: 38px; height: 32px;
+        border: none; border-left: 1.5px solid var(--border); border-right: 1.5px solid var(--border);
+        text-align: center;
+        font-size: 14px; font-weight: 700;
+        font-family: inherit;
+        outline: none;
+        color: var(--text);
+    }
+    /* hide spinners */
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .qty-input[type=number] { -moz-appearance: textfield; }
+
+    .citem-subtotal {
+        font-size: 16px; font-weight: 800;
+        color: var(--text);
+        white-space: nowrap;
+    }
+
+    .citem-del {
+        background: none; border: none;
+        color: #ccc; font-size: 16px;
+        cursor: pointer;
+        padding: 4px;
+        transition: color 0.2s, transform 0.2s;
+        border-radius: 6px;
+    }
+    .citem-del:hover { color: #e53935; transform: scale(1.15); }
+
+    /* Gift tag */
+    .citem-gift {
+        font-size: 11px; color: #e65100;
+        display: flex; align-items: center; gap: 4px;
+        margin-top: 4px;
+        background: #fff3e0; padding: 2px 8px; border-radius: 4px;
+        display: inline-flex;
+    }
+
+    /* Empty cart */
+    .cart-empty-pg {
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--text-sub);
+    }
+    .cart-empty-pg i { font-size: 60px; opacity: 0.18; display: block; margin-bottom: 14px; }
+    .cart-empty-pg p { font-size: 16px; margin-bottom: 18px; }
+    .btn-continue-shop {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 28px;
+        background: var(--primary); color: white;
+        border: none; border-radius: var(--radius-sm);
+        font-size: 14px; font-weight: 700;
+        cursor: pointer; font-family: inherit;
+        transition: background 0.2s;
+        text-decoration: none;
+    }
+    .btn-continue-shop:hover { background: var(--primary-dark); }
+
+    /* ── DELIVERY METHOD ── */
+    .delivery-opts { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .delivery-opt {
+        display: flex; align-items: flex-start; gap: 12px;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .delivery-opt:hover { border-color: var(--primary-mid); background: #fafcff; }
+    .delivery-opt.selected { border-color: var(--primary); background: var(--primary-light); }
+    .delivery-opt input[type="radio"] { margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .delivery-opt-body { flex: 1; }
+    .delivery-opt-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .delivery-opt-title .free-tag {
+        font-size: 11px; background: #e8f5e9; color: #2e7d32;
+        padding: 1px 7px; border-radius: 4px; font-weight: 600;
+    }
+    .delivery-opt-desc { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+    .delivery-opt-price { font-size: 14px; font-weight: 700; color: var(--primary-dark); flex-shrink: 0; margin-top: 2px; }
+
+    /* ── COUPON ── */
+    .coupon-row { padding: 14px 20px; display: flex; gap: 10px; }
+    .coupon-input {
+        flex: 1; height: 44px;
+        border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+        padding: 0 14px; font-size: 14px; font-family: inherit;
+        outline: none; text-transform: uppercase;
+        transition: border-color 0.2s;
+        letter-spacing: 1px;
+    }
+    .coupon-input:focus { border-color: var(--primary); }
+    .coupon-input::placeholder { text-transform: none; letter-spacing: 0; color: #bbb; }
+    .btn-apply-coupon {
+        height: 44px; padding: 0 22px;
+        background: var(--primary); color: white;
+        border: none; border-radius: var(--radius-sm);
+        font-size: 14px; font-weight: 700;
+        cursor: pointer; font-family: inherit;
+        transition: background 0.2s;
+        white-space: nowrap;
+    }
+    .btn-apply-coupon:hover { background: var(--primary-dark); }
+    .coupon-result {
+        padding: 0 20px 14px;
+        font-size: 13px;
+        display: none;
+    }
+    .coupon-result.success { color: #2e7d32; display: flex; align-items: center; gap: 6px; }
+    .coupon-result.error   { color: #e53935; display: flex; align-items: center; gap: 6px; }
+
+    /* Applied coupon tag */
+    .applied-coupon {
+        margin: 0 20px 14px;
+        padding: 8px 14px;
+        background: #e8f5e9;
+        border: 1.5px solid #a5d6a7;
+        border-radius: var(--radius-sm);
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+    }
+    .applied-coupon.show { display: flex; }
+    .applied-coupon strong { color: #2e7d32; font-size: 14px; }
+    .btn-remove-coupon {
+        background: none; border: none; color: #e53935;
+        font-size: 14px; cursor: pointer; padding: 0 4px;
+    }
+
+    /* ── PAYMENT METHOD ── */
+    .pay-opts { padding: 14px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pay-opt {
+        display: flex; align-items: center; gap: 10px;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+        cursor: pointer; transition: all 0.2s; font-size: 13px; font-weight: 600;
+    }
+    .pay-opt:hover { border-color: var(--primary-mid); background: #fafcff; }
+    .pay-opt.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .pay-opt input[type="radio"] { accent-color: var(--primary); }
+    .pay-opt i { font-size: 18px; color: var(--primary); }
+    .pay-opt.selected i { color: var(--primary-dark); }
+
+    /* ── RIGHT PANEL ── */
+    .cart-right { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px; }
+
+    .summary-card {
+        background: white;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        overflow: hidden;
+    }
+    .summary-head {
+        padding: 14px 20px;
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .summary-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+    }
+    .summary-row .label { color: var(--text-sub); }
+    .summary-row .value { font-weight: 600; color: var(--text); }
+    .summary-row .value.discount { color: #2e7d32; }
+    .summary-row .value.free { color: #2e7d32; font-weight: 700; }
+
+    .summary-divider { border: none; border-top: 1px dashed var(--border); margin: 4px 0; }
+
+    .summary-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-top: 4px;
+    }
+    .summary-total-label { font-size: 15px; font-weight: 700; }
+    .summary-total-amount { font-size: 24px; font-weight: 800; color: #e53935; }
+    .summary-vat { font-size: 11px; color: var(--text-sub); margin-top: 2px; text-align: right; }
+
+    .btn-checkout-pg {
+        width: 100%; height: 52px;
+        background: linear-gradient(135deg, #e53935, #ff6d00);
+        color: white; border: none;
+        border-radius: var(--radius-sm);
+        font-size: 16px; font-weight: 800;
+        cursor: pointer; font-family: inherit;
+        transition: all 0.22s;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        margin-top: 4px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 16px rgba(229,57,53,0.3);
+    }
+    .btn-checkout-pg:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(229,57,53,0.4);
+    }
+    .btn-checkout-pg:active { transform: translateY(0); }
+
+    .secure-badges {
+        display: flex; align-items: center; justify-content: center; gap: 16px;
+        padding: 12px 20px;
+        border-top: 1px solid var(--border);
+        font-size: 11.5px; color: var(--text-sub);
+    }
+    .secure-badges span { display: flex; align-items: center; gap: 5px; }
+    .secure-badges i { color: #4caf50; }
+
+    /* Policy card */
+    .policy-card {
+        background: white;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        padding: 14px 18px;
+        display: flex; flex-direction: column; gap: 10px;
+    }
+    .policy-item {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 13px; color: var(--text);
+    }
+    .policy-item i { color: var(--primary); font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+    .policy-item strong { display: block; font-size: 12px; }
+    .policy-item span { font-size: 11.5px; color: var(--text-sub); }
+
+    /* Suggest products */
+    .suggest-section { margin-top: 24px; }
+    .suggest-section .sec-title {
+        font-size: 17px; font-weight: 800; margin-bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .suggest-section .sec-title::before {
+        content: ''; display: block;
+        width: 4px; height: 18px;
+        background: var(--primary); border-radius: 3px;
+    }
+    .suggest-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+    .sug-card {
+        background: white; border-radius: var(--radius);
+        border: 1.5px solid var(--border);
+        overflow: hidden; cursor: pointer;
+        transition: all 0.2s;
+    }
+    .sug-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(33,150,243,0.14); border-color: var(--primary-mid); }
+    .sug-img {
+        height: 120px; background: #f8fbff;
+        display: flex; align-items: center; justify-content: center;
+        padding: 10px;
+    }
+    .sug-img img { max-height: 100px; object-fit: contain; transition: transform 0.22s; }
+    .sug-card:hover .sug-img img { transform: scale(1.07); }
+    .sug-body { padding: 10px 12px 12px; }
+    .sug-name { font-size: 12.5px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sug-price { font-size: 14px; font-weight: 800; color: #e53935; }
+    .sug-old { font-size: 11px; color: #bbb; text-decoration: line-through; margin-left: 4px; }
+    .sug-add { width: 100%; margin-top: 8px; padding: 6px; background: var(--primary-light); color: var(--primary-dark); border: 1.5px solid var(--primary-mid); border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.18s; }
+    .sug-add:hover { background: var(--primary); color: white; }
+
+    /* Checkbox style */
+    input[type="checkbox"], input[type="radio"] {
+        width: 16px; height: 16px;
+        cursor: pointer;
+        accent-color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .cart-layout { grid-template-columns: 1fr; }
+        .cart-right { position: static; }
+        .suggest-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 640px) {
+        .pay-opts { grid-template-columns: 1fr; }
+        .suggest-grid { grid-template-columns: repeat(2,1fr); }
+        .citem-right { gap: 6px; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="topbar-inner">
+        <div class="topbar-left">
+            <span><i class="fas fa-phone"></i> 1800-1234 (Miễn phí)</span>
+            <span><i class="fas fa-map-marker-alt"></i> 180 Cao lỗ, Quận 8, TP. HCM</span>
+        </div>
+        <div class="topbar-right">
+            <a href="login-form.html"><i class="fas fa-user"></i> Đăng nhập</a>
+            <a href="register-form.html"><i class="fas fa-user-plus"></i> Đăng ký</a>
+            <a href="#"><i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            <span class="logo-text">TN<span>AT</span></span>
+        </a>
+        <div class="search-bar">
+            <input type="text" placeholder="Tìm kiếm Điện thoại, Laptop, Tai nghe..." id="searchInput"/>
+            <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+            <a href="location.html" class="hdr-btn">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Cửa hàng</span>
+            </a>
+            <div class="hdr-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Giỏ hàng</span>
+                <div class="cart-badge" id="cartBadge">0</div>
+            </div>
+            <a href="#" class="hdr-btn">
+                <i class="fas fa-user"></i>
+                <span>Tài khoản</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="nav-item"><i class="fas fa-home"></i><a href="index.html" style="color:#fff">Trang chủ</a></div>
+        <div class="nav-item"><i class="fas fa-search"></i> Từ khóa được tìm kiếm nhiều nhất</div>
+        <div class="nav-item"><i class="fas fa-shield-halved"></i> Chế độ bảo hành</div>
+        <div class="nav-item"><i class="fas fa-refresh"></i> Thu cũ đổi mới</div>
+        <div class="nav-item"><i class="fas fa-bolt" style="color:#ffe082"></i> Flash sale</div>
+    </div>
+</nav>
+
+<main>
+<div class="cart-page-wrap">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Giỏ hàng</span>
+    </div>
+
+    <!-- Page title -->
+    <div class="cart-page-title">
+        <span>Giỏ hàng của bạn</span>
+        <span class="cart-item-count" id="pgItemCount">0 sản phẩm</span>
+    </div>
+
+    <!-- ── EMPTY STATE (shown when cart empty) ── -->
+    <div id="emptyState" style="display:none">
+        <div class="cart-card">
+            <div class="cart-empty-pg">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Giỏ hàng của bạn đang trống</p>
+                <a href="index.html" class="btn-continue-shop">
+                    <i class="fas fa-arrow-left"></i> Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MAIN LAYOUT ── -->
+    <div class="cart-layout" id="cartFullLayout">
+
+        <!-- ════════════ LEFT ════════════ -->
+        <div class="cart-left">
+
+            <!-- 1. Danh sách sản phẩm -->
+            <div class="cart-card">
+                <div class="cart-card-head">
+                    <h3><i class="fas fa-box-open"></i> Sản phẩm đã chọn</h3>
+                    <a href="index.html" style="font-size:13px;color:var(--primary);font-weight:600;display:flex;align-items:center;gap:5px;">
+                        <i class="fas fa-plus-circle"></i> Thêm sản phẩm
+                    </a>
+                </div>
+                <!-- Select all -->
+                <div class="select-all-row">
+                    <label>
+                        <input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)">
+                        Chọn tất cả (<span id="totalItemCount">0</span> sản phẩm)
+                    </label>
+                    <span style="flex:1"></span>
+                    <button style="background:none;border:none;color:#e53935;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;" onclick="deleteSelected()">
+                        <i class="fas fa-trash"></i> Xóa đã chọn
+                    </button>
+                </div>
+                <!-- Items rendered by JS -->
+                <div id="cartItemsWrap"></div>
+            </div>
+
+            <!-- 2. Phương thức giao hàng -->
+            <div class="cart-card">
+                <div class="cart-card-head">
+                    <h3><i class="fas fa-truck"></i> Phương thức nhận hàng</h3>
+                </div>
+                <div class="delivery-opts">
+                    <label class="delivery-opt selected" id="del-fast" onclick="selectDelivery('fast',this)">
+                        <input type="radio" name="delivery" value="fast" checked>
+                        <div class="delivery-opt-body">
+                            <div class="delivery-opt-title">
+                                <i class="fas fa-bolt" style="color:#ff6d00"></i>
+                                Giao hàng nhanh 2 giờ
+                                <span class="free-tag">Miễn phí</span>
+                            </div>
+                            <div class="delivery-opt-desc">Giao trong ngày · Chỉ áp dụng tại TP.HCM · Từ 8:00 – 21:00</div>
+                        </div>
+                        <div class="delivery-opt-price" style="color:#2e7d32">Miễn phí</div>
+                    </label>
+                    <label class="delivery-opt" id="del-standard" onclick="selectDelivery('standard',this)">
+                        <input type="radio" name="delivery" value="standard">
+                        <div class="delivery-opt-body">
+                            <div class="delivery-opt-title">
+                                <i class="fas fa-shipping-fast"></i>
+                                Giao hàng tiêu chuẩn
+                            </div>
+                            <div class="delivery-opt-desc">2–4 ngày làm việc · Toàn quốc</div>
+                        </div>
+                        <div class="delivery-opt-price">30.000₫</div>
+                    </label>
+                    <label class="delivery-opt" id="del-store" onclick="selectDelivery('store',this)">
+                        <input type="radio" name="delivery" value="store">
+                        <div class="delivery-opt-body">
+                            <div class="delivery-opt-title">
+                                <i class="fas fa-store"></i>
+                                Nhận tại cửa hàng
+                                <span class="free-tag">Miễn phí</span>
+                            </div>
+                            <div class="delivery-opt-desc">180 Cao Lỗ, Q.8, TP.HCM · Sẵn sàng trong 30 phút</div>
+                        </div>
+                        <div class="delivery-opt-price" style="color:#2e7d32">Miễn phí</div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 3. Phương thức thanh toán -->
+            <div class="cart-card">
+                <div class="cart-card-head">
+                    <h3><i class="fas fa-credit-card"></i> Phương thức thanh toán</h3>
+                </div>
+                <div class="pay-opts" id="payOpts">
+                    <label class="pay-opt selected" onclick="selectPay(this)">
+                        <input type="radio" name="payment" checked>
+                        <i class="fas fa-money-bill-wave"></i> Tiền mặt khi nhận
+                    </label>
+                    <label class="pay-opt" onclick="selectPay(this)">
+                        <input type="radio" name="payment">
+                        <i class="fas fa-credit-card"></i> Thẻ tín dụng / Ghi nợ
+                    </label>
+                    <label class="pay-opt" onclick="selectPay(this)">
+                        <input type="radio" name="payment">
+                        <i class="fas fa-qrcode"></i> Chuyển khoản QR
+                    </label>
+                    <label class="pay-opt" onclick="selectPay(this)">
+                        <input type="radio" name="payment">
+                        <i class="fab fa-google-pay" style="font-size:22px"></i> Google Pay
+                    </label>
+                    <label class="pay-opt" onclick="selectPay(this)">
+                        <input type="radio" name="payment">
+                        <i class="fas fa-wallet"></i> Ví MoMo
+                    </label>
+                    <label class="pay-opt" onclick="selectPay(this)">
+                        <input type="radio" name="payment">
+                        <i class="fas fa-calendar-alt"></i> Trả góp 0%
+                    </label>
+                </div>
+            </div>
+
+            <!-- 4. Mã giảm giá -->
+            <div class="cart-card">
+                <div class="cart-card-head">
+                    <h3><i class="fas fa-tag"></i> Mã giảm giá</h3>
+                </div>
+                <div class="coupon-row">
+                    <input class="coupon-input" id="couponInput" type="text" placeholder="Nhập mã giảm giá của bạn...">
+                    <button class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+                </div>
+                <div class="coupon-result" id="couponResult"></div>
+                <div class="applied-coupon" id="appliedCoupon">
+                    <div>
+                        Mã <strong id="appliedCode"></strong> — giảm <strong id="appliedDiscount"></strong>
+                    </div>
+                    <button class="btn-remove-coupon" onclick="removeCoupon()" title="Xóa mã"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+        </div><!-- /cart-left -->
+
+        <!-- ════════════ RIGHT ════════════ -->
+        <div class="cart-right">
+
+            <!-- Order summary -->
+            <div class="summary-card">
+                <div class="summary-head">
+                    <i class="fas fa-receipt"></i> Tóm tắt đơn hàng
+                </div>
+                <div class="summary-body">
+                    <div class="summary-row">
+                        <span class="label">Tạm tính (<span id="sumQty">0</span> sản phẩm)</span>
+                        <span class="value" id="sumSubtotal">0₫</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Giảm giá sản phẩm</span>
+                        <span class="value discount" id="sumProductDiscount">−0₫</span>
+                    </div>
+                    <div class="summary-row" id="sumCouponRow" style="display:none">
+                        <span class="label">Mã giảm giá</span>
+                        <span class="value discount" id="sumCouponDiscount">−0₫</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Phí giao hàng</span>
+                        <span class="value free" id="sumShipping">Miễn phí</span>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="summary-total-row">
+                        <span class="summary-total-label">Tổng thanh toán</span>
+                        <div style="text-align:right">
+                            <div class="summary-total-amount" id="sumTotal">0₫</div>
+                            <div class="summary-vat">(Đã bao gồm VAT)</div>
+                        </div>
+                    </div>
+                    <button class="btn-checkout-pg" onclick="handleCheckout()">
+                        <i class="fas fa-lock"></i> Đặt hàng ngay
+                    </button>
+                </div>
+                <div class="secure-badges">
+                    <span><i class="fas fa-shield-alt"></i> Thanh toán bảo mật</span>
+                    <span><i class="fas fa-undo"></i> Đổi trả 30 ngày</span>
+                    <span><i class="fas fa-award"></i> Hàng chính hãng</span>
+                </div>
+            </div>
+
+            <!-- Policy -->
+            <div class="policy-card">
+                <div class="policy-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div>
+                        <strong>Giao hàng 2 giờ tại TP.HCM</strong>
+                        <span>Miễn phí cho đơn từ 500.000₫</span>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>Bảo hành chính hãng 12–24 tháng</strong>
+                        <span>Tại trung tâm bảo hành toàn quốc</span>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <i class="fas fa-undo"></i>
+                    <div>
+                        <strong>Đổi trả trong 30 ngày</strong>
+                        <span>Miễn phí nếu lỗi nhà sản xuất</span>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <strong>Hỗ trợ 8:00–22:00 mỗi ngày</strong>
+                        <span>Hotline 1800-1234 (Miễn phí)</span>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /cart-right -->
+    </div><!-- /cart-layout -->
+
+    <!-- ── SUGGEST PRODUCTS ── -->
+    <div class="suggest-section" id="suggestSection">
+        <div class="sec-title">Có thể bạn cũng thích</div>
+        <div class="suggest-grid" id="suggestGrid"></div>
+    </div>
+
+</div><!-- /cart-page-wrap -->
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="wrapper">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo-text">TN<span style="color:#ffe082">AT</span></span>
+                <p>Hệ thống bán lẻ điện tử hàng đầu Việt Nam. Cam kết 100% hàng chính hãng, giá tốt nhất thị trường và dịch vụ hậu mãi tận tâm.</p>
+                <div class="footer-socials">
+                    <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-btn"><i class="fab fa-youtube"></i></div>
+                    <div class="social-btn"><i class="fab fa-tiktok"></i></div>
+                    <div class="social-btn"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-col"><h4>Dịch vụ</h4><ul><li>Tra cứu đơn hàng</li><li>Chính sách bảo hành</li><li>Hướng dẫn mua hàng</li><li>Trả góp 0%</li><li>Đổi trả trong 30 ngày</li></ul></div>
+            <div class="footer-col"><h4>Về TNAT</h4><ul><li>Giới thiệu</li><li>Hệ thống cửa hàng</li><li>Tuyển dụng</li><li>Tin tức công nghệ</li><li>Liên hệ hợp tác</li></ul></div>
+            <div class="footer-col"><h4>Liên hệ</h4><ul><li><i class="fas fa-phone"></i> 1800-TNAT</li><li><i class="fas fa-envelope"></i> support@tnat.vn</li><li><i class="fas fa-clock"></i> 8:00 – 22:00 mỗi ngày</li><li><i class="fas fa-map-marker-alt"></i> TP. Hồ Chí Minh</li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 TNAT Electronics. Bảo lưu mọi quyền.</span>
+            <span>Điều khoản · Bảo mật · Cookies</span>
+        </div>
+    </div>
+</footer>
+
+<!-- CART SIDEBAR (từ main.js) -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+    <div class="cart-panel">
+        <div class="cart-head">
+            <h3><i class="fas fa-shopping-cart"></i> Giỏ hàng của bạn</h3>
+            <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-foot" id="cartFoot" style="display:none">
+            <div class="cart-total"><span>Tổng cộng:</span><span id="cartTotal">0₫</span></div>
+            <button class="btn-checkout">Đặt hàng ngay</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+</div>
+
+<!-- =============================================
+     CART PAGE SCRIPT
+============================================= -->
+<script>
+// ── Coupon database ──────────────────────────────
+const COUPONS = {
+    'TNAT10'  : { type: 'percent', value: 10, label: 'Giảm 10%' },
+    'TNAT50K' : { type: 'fixed',   value: 50000, label: 'Giảm 50.000₫' },
+    'NEWUSER' : { type: 'percent', value: 15, label: 'Giảm 15%' },
+    'SALE100K': { type: 'fixed',   value: 100000, label: 'Giảm 100.000₫' },
+};
+let activeCoupon  = null;
+let shippingFee   = 0;          // default: fast = free
+let selectedItems = new Set();  // track checked item ids
+
+// ── Format helpers ───────────────────────────────
+function fmtPg(n)   { return n.toLocaleString('vi-VN') + '₫'; }
+function discPg(p,o){ return Math.round((1-p/o)*100); }
+
+// ── RENDER cart items on page ────────────────────
+function renderPageCart() {
+    // cart comes from main.js (localStorage)
+    const wrap = document.getElementById('cartItemsWrap');
+    const empty = document.getElementById('emptyState');
+    const layout = document.getElementById('cartFullLayout');
+    const suggest = document.getElementById('suggestSection');
+
+    document.getElementById('totalItemCount').textContent = cart.length;
+    document.getElementById('pgItemCount').textContent =
+        cart.length + ' sản phẩm';
+
+    if (cart.length === 0) {
+        empty.style.display  = 'block';
+        layout.style.display = 'none';
+        suggest.style.display = 'none';
+        return;
+    }
+    empty.style.display  = 'none';
+    layout.style.display = 'grid';
+    suggest.style.display = 'block';
+
+    // init all selected
+    cart.forEach(c => selectedItems.add(c.id));
+    document.getElementById('selectAll').checked = true;
+
+    wrap.innerHTML = cart.map(item => {
+        const sub = item.price * item.qty;
+        const hasOld = item.oldPrice && item.oldPrice > item.price;
+        return `
+        <div class="citem" id="citem-${item.id}">
+            <div class="citem-check">
+                <input type="checkbox" id="chk-${item.id}"
+                    ${selectedItems.has(item.id) ? 'checked' : ''}
+                    onchange="toggleItem(${item.id}, this.checked)">
+            </div>
+            <div class="citem-img-wrap" onclick="window.location='product-detail.html'">
+                <img src="${item.img}" alt="${item.name}" loading="lazy">
+            </div>
+            <div class="citem-info">
+                <div class="citem-name" onclick="window.location='product-detail.html'">${item.name}</div>
+                <div class="citem-variant"><i class="fas fa-tag" style="font-size:10px"></i> 512GB · Titan đen</div>
+                <div class="citem-price-row">
+                    <span class="citem-price">${fmtPg(item.price)}</span>
+                    ${hasOld ? `<span class="citem-price-old">${fmtPg(item.oldPrice)}</span>
+                    <span class="citem-discount-tag">−${discPg(item.price,item.oldPrice)}%</span>` : ''}
+                </div>
+                <div class="citem-gift"><i class="fas fa-gift"></i> Tặng PMH 500.000₫</div>
+            </div>
+            <div class="citem-right">
+                <button class="citem-del" onclick="removePageItem(${item.id})" title="Xóa">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <div class="qty-control">
+                    <button class="qty-btn-pg" onclick="changePageQty(${item.id},-1)">−</button>
+                    <input class="qty-input" type="number" value="${item.qty}" min="1"
+                        id="qtyInput-${item.id}"
+                        onchange="setPageQty(${item.id}, this.value)">
+                    <button class="qty-btn-pg" onclick="changePageQty(${item.id},+1)">+</button>
+                </div>
+                <div class="citem-subtotal">${fmtPg(sub)}</div>
+            </div>
+        </div>`;
+    }).join('');
+
+    recalc();
+    renderSuggest();
+}
+
+// ── Item actions ─────────────────────────────────
+function removePageItem(id) {
+    removeFromCart(id);       // from main.js
+    selectedItems.delete(id);
+    renderPageCart();
+}
+
+function changePageQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    const newQty = item.qty + delta;
+    if (newQty <= 0) { removePageItem(id); return; }
+    item.qty = newQty;
+    saveCart();
+    updateCartUI();
+    document.getElementById('qtyInput-' + id).value = newQty;
+    document.querySelector(`#citem-${id} .citem-subtotal`).textContent = fmtPg(item.price * newQty);
+    recalc();
+}
+
+function setPageQty(id, val) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    const q = Math.max(1, parseInt(val) || 1);
+    item.qty = q;
+    saveCart(); updateCartUI();
+    document.getElementById('qtyInput-' + id).value = q;
+    document.querySelector(`#citem-${id} .citem-subtotal`).textContent = fmtPg(item.price * q);
+    recalc();
+}
+
+// ── Checkbox logic ────────────────────────────────
+function toggleItem(id, checked) {
+    if (checked) selectedItems.add(id);
+    else         selectedItems.delete(id);
+    syncSelectAll();
+    recalc();
+}
+function toggleSelectAll(el) {
+    cart.forEach(c => {
+        if (el.checked) selectedItems.add(c.id);
+        else            selectedItems.delete(c.id);
+        const chk = document.getElementById('chk-' + c.id);
+        if (chk) chk.checked = el.checked;
+    });
+    recalc();
+}
+function syncSelectAll() {
+    document.getElementById('selectAll').checked =
+        cart.length > 0 && cart.every(c => selectedItems.has(c.id));
+}
+function deleteSelected() {
+    [...selectedItems].forEach(id => removeFromCart(id));
+    selectedItems.clear();
+    renderPageCart();
+}
+
+// ── Delivery ─────────────────────────────────────
+function selectDelivery(key, el) {
+    document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    shippingFee = (key === 'standard') ? 30000 : 0;
+    const shipEl = document.getElementById('sumShipping');
+    shipEl.textContent = shippingFee === 0 ? 'Miễn phí' : fmtPg(shippingFee);
+    shipEl.style.color = shippingFee === 0 ? '#2e7d32' : 'var(--text)';
+    recalc();
+}
+
+// ── Payment ───────────────────────────────────────
+function selectPay(el) {
+    document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+}
+
+// ── Coupon ────────────────────────────────────────
+function applyCoupon() {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const res  = document.getElementById('couponResult');
+    const appl = document.getElementById('appliedCoupon');
+    if (!code) { showCouponMsg('error','Vui lòng nhập mã giảm giá'); return; }
+    if (COUPONS[code]) {
+        activeCoupon = { code, ...COUPONS[code] };
+        document.getElementById('appliedCode').textContent = code;
+        document.getElementById('appliedDiscount').textContent = activeCoupon.label;
+        appl.classList.add('show');
+        res.className = 'coupon-result';
+        res.style.display = 'none';
+        document.getElementById('couponInput').value = '';
+        document.getElementById('sumCouponRow').style.display = 'flex';
+        recalc();
+    } else {
+        showCouponMsg('error', `Mã "${code}" không hợp lệ hoặc đã hết hạn`);
+    }
+}
+function removeCoupon() {
+    activeCoupon = null;
+    document.getElementById('appliedCoupon').classList.remove('show');
+    document.getElementById('sumCouponRow').style.display = 'none';
+    recalc();
+}
+function showCouponMsg(type, msg) {
+    const el = document.getElementById('couponResult');
+    el.className = 'coupon-result ' + type;
+    el.innerHTML = `<i class="fas fa-${type==='success'?'check-circle':'exclamation-circle'}"></i> ${msg}`;
+}
+
+// ── Recalculate summary ───────────────────────────
+function recalc() {
+    const selected = cart.filter(c => selectedItems.has(c.id));
+    const qty      = selected.reduce((a,c) => a + c.qty, 0);
+
+    // subtotal at original price
+    const originalSum = selected.reduce((a,c) => {
+        const op = c.oldPrice && c.oldPrice > c.price ? c.oldPrice : c.price;
+        return a + op * c.qty;
+    }, 0);
+    // actual sum
+    const actualSum = selected.reduce((a,c) => a + c.price * c.qty, 0);
+    const productDiscount = originalSum - actualSum;
+
+    // coupon discount
+    let couponDiscount = 0;
+    if (activeCoupon) {
+        couponDiscount = activeCoupon.type === 'percent'
+            ? Math.round(actualSum * activeCoupon.value / 100)
+            : Math.min(activeCoupon.value, actualSum);
+        document.getElementById('sumCouponDiscount').textContent = '−' + fmtPg(couponDiscount);
+    }
+
+    const total = Math.max(0, actualSum - couponDiscount + shippingFee);
+
+    document.getElementById('sumQty').textContent = qty;
+    document.getElementById('sumSubtotal').textContent = fmtPg(originalSum || actualSum);
+    document.getElementById('sumProductDiscount').textContent = '−' + fmtPg(productDiscount);
+    document.getElementById('sumTotal').textContent = fmtPg(total);
+}
+
+// ── Suggest products ──────────────────────────────
+function renderSuggest() {
+    // pick products NOT already in cart
+    const cartIds = cart.map(c => c.id);
+
+    // use products from main.js + flashProducts
+    const allProds = (typeof products !== 'undefined' ? products : [])
+        .concat(typeof flashProducts !== 'undefined' ? flashProducts : []);
+
+    const pool = allProds.filter(p => !cartIds.includes(p.id)).slice(0, 5);
+    if (!pool.length) { document.getElementById('suggestSection').style.display = 'none'; return; }
+
+    document.getElementById('suggestGrid').innerHTML = pool.map(p => `
+        <div class="sug-card">
+            <div class="sug-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+            <div class="sug-body">
+                <div class="sug-name">${p.name}</div>
+                <div>
+                    <span class="sug-price">${fmtPg(p.price)}</span>
+                    ${p.oldPrice ? `<span class="sug-old">${fmtPg(p.oldPrice)}</span>` : ''}
+                </div>
+                <button class="sug-add" onclick="addToCartPg(${p.id})">
+                    <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function addToCartPg(id) {
+    addToCart(id);    // from main.js
+    renderPageCart();
+}
+
+// ── Checkout ──────────────────────────────────────
+function handleCheckout() {
+    const selected = cart.filter(c => selectedItems.has(c.id));
+    if (selected.length === 0) {
+        alert('Vui lòng chọn ít nhất 1 sản phẩm để đặt hàng!');
+        return;
+    }
+    alert('Chức năng đặt hàng đang được phát triển!\nCảm ơn bạn đã tin tưởng TNAT ❤️');
+}
+
+// ── Init on DOMContentLoaded ──────────────────────
+// main.js loads deferred so wait for it
+window.addEventListener('load', () => {
+    renderPageCart();
+});
+</script>
+</body>
+</html>

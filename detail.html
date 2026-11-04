@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 16 Pro Max 512GB Titanium - TNAT</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="main.js" defer></script>
+    <style>
+        /* ===== PRODUCT DETAIL PAGE ===== */
+        .breadcrumb {
+            padding: 12px 0;
+            font-size: 13px;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .breadcrumb a { color: var(--primary); }
+        .breadcrumb i { font-size: 10px; }
+
+        .product-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        /* ===== LEFT: GALLERY ===== */
+        .gallery-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .gallery-section-title::before {
+            content: '';
+            display: block;
+            width: 4px; height: 18px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Main image */
+        .gallery-main {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 390px;
+            background: #f8fbff;
+            position: relative;
+            cursor: zoom-in;
+            user-select: none;
+        }
+        .gallery-main img {
+            max-height: 340px;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.38s cubic-bezier(0.25,0.46,0.45,0.94),
+                        opacity 0.22s ease;
+            pointer-events: none;
+        }
+        .gallery-main:hover img { transform: scale(1.07); }
+
+        /* Fade-out class toggled by JS */
+        .gallery-main.switching img {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+
+        /* Badge */
+        .gallery-badge {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: #e53935;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Zoom hint */
+        .gallery-zoom-hint {
+            position: absolute;
+            bottom: 12px; right: 12px;
+            background: rgba(33,150,243,0.82);
+            color: white;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.22s;
+            pointer-events: none;
+        }
+        .gallery-main:hover .gallery-zoom-hint { opacity: 1; }
+
+        /* Thumbnails */
+        .gallery-thumbs {
+            display: flex;
+            gap: 9px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .thumb {
+            width: 66px; height: 66px;
+            border: 2px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #f8fbff;
+            display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .thumb:hover {
+            border-color: var(--primary-mid);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33,150,243,0.18);
+        }
+        .thumb.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33,150,243,0.16);
+        }
+        .thumb img {
+            max-height: 56px;
+            max-width: 56px;
+            object-fit: cover;
+            transition: transform 0.2s;
+            pointer-events: none;
+        }
+        .thumb:hover img { transform: scale(1.08); }
+        /* Blue underline indicator */
+        .thumb.active::after {
+            content: '';
+            position: absolute;
+            bottom: 3px; left: 50%;
+            transform: translateX(-50%);
+            width: 20px; height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox-overlay {
+            position: fixed; inset: 0;
+            background: rgba(10,10,20,0.92);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .lightbox-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        /* Main image */
+        #lightboxImg {
+            max-width: 78vw;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 32px 100px rgba(0,0,0,0.7);
+            transition: transform 0.32s cubic-bezier(0.34,1.3,0.64,1),
+                        opacity 0.22s ease;
+            transform: scale(0.88);
+            opacity: 0;
+            display: block;
+        }
+        .lightbox-overlay.open #lightboxImg {
+            transform: scale(1);
+            opacity: 1;
+        }
+        /* Swap animation */
+        #lightboxImg.lb-switching {
+            opacity: 0 !important;
+            transform: scale(0.94) !important;
+        }
+
+        /* Close */
+        .lb-close {
+            position: fixed;
+            top: 18px; right: 22px;
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.1);
+            border: 1.5px solid rgba(255,255,255,0.22);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.25s;
+            z-index: 10001;
+        }
+        .lb-close:hover {
+            background: rgba(255,255,255,0.22);
+            transform: rotate(90deg);
+        }
+
+        /* Arrows */
+        .lb-arrow {
+            position: fixed;
+            top: 50%; transform: translateY(-50%);
+            width: 52px; height: 52px;
+            background: rgba(255,255,255,0.1);
+            border: 1.5px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            z-index: 10001;
+        }
+        .lb-arrow:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .lb-prev { left: 22px; }
+        .lb-next { right: 22px; }
+
+        /* Counter */
+        .lb-counter {
+            position: fixed;
+            top: 22px; left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.65);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            z-index: 10001;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        /* Thumb strip */
+        .lb-strip {
+            position: fixed;
+            bottom: 22px; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10001;
+            padding: 8px 12px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 14px;
+            backdrop-filter: blur(4px);
+        }
+        .lb-dot {
+            width: 52px; height: 52px;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.18);
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+        .lb-dot img {
+            max-width: 44px; max-height: 44px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .lb-dot:hover {
+            border-color: rgba(255,255,255,0.55);
+            transform: translateY(-3px);
+        }
+        .lb-dot.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(33,150,243,0.4);
+        }
+
+        /* ===== RIGHT: Info ===== */
+        .product-info-right { display: flex; flex-direction: column; }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.35;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        .stars-display { color: #ffc107; font-size: 16px; }
+        .rating-score { font-weight: 700; color: #ffa000; }
+        .rating-count { color: var(--text-sub); }
+        .rating-links { display: flex; gap: 0; }
+        .rating-links a {
+            color: var(--primary);
+            font-size: 13px;
+            border-right: 1px solid var(--border);
+            padding: 0 10px;
+        }
+        .rating-links a:last-child { border-right: none; }
+
+        .price-block {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f8fbff 100%);
+            border: 1.5px solid var(--primary-mid);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .price-main { font-size: 30px; font-weight: 800; color: #e53935; }
+        .price-old-tag { font-size: 15px; color: #aaa; text-decoration: line-through; margin-top: 2px; }
+        .tradein-box {
+            background: white;
+            border: 1.5px dashed var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            text-align: center;
+            min-width: 155px;
+        }
+        .tradein-box .ti-label { font-size: 11px; color: var(--text-sub); }
+        .tradein-box .ti-price { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+        .tradein-box .ti-note { font-size: 11px; color: var(--text-sub); }
+
+        .options-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+        .options-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+
+        .opt-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px; font-weight: 600;
+            background: white; cursor: pointer;
+            transition: all 0.2s; font-family: inherit; color: var(--text);
+        }
+        .opt-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .opt-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+
+        .color-opt {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 14px;
+            border: 2px solid var(--border); border-radius: var(--radius-sm);
+            cursor: pointer; transition: all 0.2s;
+            font-size: 13px; font-weight: 600;
+            background: white; font-family: inherit;
+        }
+        .color-opt img { width: 34px; height: 34px; object-fit: cover; border-radius: 5px; }
+        .color-opt .c-price { font-size: 12px; color: #e53935; font-weight: 700; display: block; }
+        .color-opt:hover { border-color: var(--primary); }
+        .color-opt.active { border-color: var(--primary); background: var(--primary-light); }
+
+        .promo-section {
+            border: 1.5px solid #4caf50;
+            border-radius: var(--radius);
+            padding: 13px 16px;
+            margin-bottom: 16px;
+            background: #f1f8e9;
+        }
+        .promo-section-title {
+            font-size: 14px; font-weight: 700; color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .promo-section-title i { color: #4caf50; }
+        .promo-list { list-style: none; display: flex; flex-direction: column; gap: 7px; counter-reset: promo-counter; }
+        .promo-list li {
+            font-size: 13px; color: #333;
+            display: flex; align-items: flex-start; gap: 6px; line-height: 1.5;
+        }
+        .promo-list li::before {
+            content: counter(promo-counter); counter-increment: promo-counter;
+            background: #4caf50; color: white; font-size: 10px; font-weight: 800;
+            width: 18px; height: 18px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-top: 1px;
+        }
+        .promo-list a { color: var(--primary); font-weight: 600; }
+
+        .action-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px; margin-top: 4px;
+        }
+        .btn-add-cart {
+            padding: 14px;
+            background: var(--primary-light); color: var(--primary-dark);
+            border: 2px solid var(--primary); border-radius: var(--radius-sm);
+            font-size: 15px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-add-cart:hover { background: var(--primary); color: white; }
+        .btn-buy-now {
+            padding: 14px;
+            background: #e53935; color: white;
+            border: none; border-radius: var(--radius-sm);
+            font-size: 15px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-buy-now:hover { background: #b71c1c; transform: translateY(-2px); }
+
+        /* ===== SPECS ===== */
+        .specs-section {
+            background: white; border-radius: var(--radius);
+            border: 1px solid var(--border); padding: 28px; margin-bottom: 24px;
+        }
+        .specs-section h2, .reviews-section h2 {
+            font-size: 20px; font-weight: 800; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .specs-section h2::before, .reviews-section h2::before {
+            content: ''; display: block;
+            width: 5px; height: 22px;
+            background: var(--primary); border-radius: 3px;
+        }
+        .specs-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .specs-table tr { border-bottom: 1px solid var(--border); }
+        .specs-table tr:last-child { border-bottom: none; }
+        .specs-table td { padding: 12px 16px; vertical-align: top; line-height: 1.6; }
+        .specs-table td:first-child {
+            width: 200px; color: var(--text-sub); font-weight: 500; background: #f8fbff;
+        }
+        .specs-table td:last-child { color: var(--text); }
+        .specs-table td a { color: var(--primary); font-weight: 600; }
+        .specs-table tr:nth-child(even) td:first-child { background: #f4f8ff; }
+
+        /* ===== REVIEWS ===== */
+        .reviews-section {
+            background: white; border-radius: var(--radius);
+            border: 1px solid var(--border); padding: 28px; margin-bottom: 32px;
+        }
+        .reviews-section h2 { margin-bottom: 24px; }
+        .reviews-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
+        .reviews-summary { text-align: center; }
+        .reviews-avg { font-size: 56px; font-weight: 800; color: var(--text); line-height: 1; }
+        .reviews-avg span { font-size: 22px; font-weight: 400; color: var(--text-sub); }
+        .reviews-stars-big { color: #ffc107; font-size: 20px; margin: 6px 0; }
+        .reviews-total { font-size: 14px; color: var(--text-sub); margin-bottom: 16px; }
+        .rating-bars { display: flex; flex-direction: column; gap: 6px; }
+        .rating-bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+        .rating-bar-row span:first-child { width: 14px; text-align: right; color: var(--text-sub); }
+        .bar-track { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background: #ffc107; border-radius: 4px; }
+        .rating-bar-row span:last-child { width: 60px; color: var(--text-sub); font-size: 12px; }
+        .reviews-by-category { display: flex; flex-direction: column; gap: 16px; }
+        .review-cat-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+        .review-cat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+        .review-cat-item {
+            background: #f8fbff; border-radius: var(--radius-sm);
+            padding: 14px; text-align: center; border: 1.5px solid var(--border);
+        }
+        .review-cat-item .rc-label { font-size: 13px; color: var(--text-sub); margin-bottom: 4px; }
+        .review-cat-item .rc-stars { color: #ffc107; font-size: 14px; }
+        .review-cat-item .rc-score { font-size: 13px; font-weight: 700; color: var(--text-sub); margin-top: 2px; }
+        .btn-write-review {
+            margin-top: 16px; padding: 10px 24px;
+            background: #e53935; color: white; border: none;
+            border-radius: var(--radius-sm); font-size: 14px; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: background 0.2s;
+        }
+        .btn-write-review:hover { background: #b71c1c; }
+
+        @media (max-width: 900px) {
+            .product-detail-layout { grid-template-columns: 1fr; }
+            .reviews-layout { grid-template-columns: 1fr; }
+            .review-cat-grid { grid-template-columns: 1fr 1fr; }
+            .lb-strip { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <span><i class="fas fa-phone"></i> 1800-1234 (Miễn phí)</span>
+                <span><i class="fas fa-map-marker-alt"></i> 180 Cao lỗ, Quận 8, TP. HCM</span>
+            </div>
+            <div class="topbar-right">
+                <a href="login-form.html"><i class="fas fa-user"></i> Đăng nhập</a>
+                <a href="register-form.html"><i class="fas fa-user-plus"></i> Đăng ký</a>
+                <a href="#"><i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <span class="logo-text">TN<span>AT</span></span>
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm Điện thoại, Laptop, Tai nghe..." id="searchInput"/>
+                <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <a href="location.html" class="hdr-btn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Cửa hàng</span>
+                </a>
+                <div class="hdr-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Giỏ hàng</span>
+                    <div class="cart-badge" id="cartBadge">0</div>
+                </div>
+                <a href="#" class="hdr-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Tài khoản</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-item"><i class="fas fa-home"></i><a href="index.html" style="color:#fff">Trang chủ</a></div>
+            <div class="nav-item"><i class="fas fa-search"></i> Từ khóa được tìm kiếm nhiều nhất</div>
+            <div class="nav-item"><i class="fas fa-shield-halved"></i> Chế độ bảo hành</div>
+            <div class="nav-item"><i class="fas fa-refresh"></i> Thu cũ đổi mới</div>
+            <div class="nav-item"><i class="fas fa-bolt" style="color:#ffe082"></i> Flash sale</div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wrapper">
+            <!-- BREADCRUMB -->
+            <div class="breadcrumb">
+                <a href="index.html">Trang chủ</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="#">Điện thoại</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="#">Apple</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>iPhone 16 Pro Max</span>
+            </div>
+
+            <!-- MAIN LAYOUT -->
+            <div class="product-detail-layout">
+
+                <!-- LEFT: GALLERY -->
+                <div>
+                    <div class="gallery-section-title">Thông tin sản phẩm</div>
+
+                    <div class="gallery-main" id="galleryMain" onclick="openLightbox(currentIdx)">
+                        <span class="gallery-badge">Mới</span>
+                        <img id="mainImg" src="image/iphone-16-pro-max-titaniun .png" alt="iPhone 16 Pro Max"/>
+                        <div class="gallery-zoom-hint"><i class="fas fa-search-plus"></i></div>
+                    </div>
+
+                    <div class="gallery-thumbs" id="galleryThumbs">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- RIGHT: INFO -->
+                <div class="product-info-right">
+                    <h1 class="product-title">iPhone 16 Pro Max 512GB | Chính hãng VN/A</h1>
+
+                    <div class="rating-row">
+                        <span class="stars-display">★★★★★</span>
+                        <span class="rating-score">5.0</span>
+                        <span class="rating-count">(128 đánh giá)</span>
+                        <div class="rating-links">
+                            <a href="#reviews">Yêu thích</a>
+                            <a href="#reviews">Hỏi đáp</a>
+                            <a href="#specs">Thông số</a>
+                            <a href="#reviews">So sánh</a>
+                        </div>
+                    </div>
+
+                    <div class="price-block">
+                        <div>
+                            <div class="price-main">34.990.000₫</div>
+                            <div class="price-old-tag">36.990.000₫</div>
+                        </div>
+                        <span style="font-size:20px;color:#bbb">hoặc</span>
+                        <div class="tradein-box">
+                            <div class="ti-label">Thu cũ đổi chỉ từ</div>
+                            <div class="ti-price">31.990.000₫</div>
+                            <div class="ti-note">Trợ giá lên đến 3 triệu đồng</div>
+                        </div>
+                    </div>
+
+                    <div class="options-label">Dung lượng</div>
+                    <div class="options-row" id="storageOpts">
+                        <button class="opt-btn" onclick="selectOpt(this,'storage')">256GB</button>
+                        <button class="opt-btn active" onclick="selectOpt(this,'storage')">512GB</button>
+                        <button class="opt-btn" onclick="selectOpt(this,'storage')">1TB</button>
+                    </div>
+
+                    <div class="options-label">Màu sắc</div>
+                    <div class="options-row" id="colorOpts">
+                        <button class="color-opt active" onclick="selectOpt(this,'color')">
+                            <img src="image/product1/8.jpg" alt="Titan đen">
+                            <div>
+                                <div>Titan đen</div>
+                                <span class="c-price">34.990.000₫</span>
+                            </div>
+                        </button>
+                        <button class="color-opt" onclick="selectOpt(this,'color')">
+                            <img src="image/product1/7.jpg" alt="Titan sa mạc">
+                            <div>
+                                <div>Titan sa mạc</div>
+                                <span class="c-price">35.990.000₫</span>
+                            </div>
+                        </button>
+                        <button class="color-opt" onclick="selectOpt(this,'color')">
+                            <img src="image/iphone-16-pro-max-titaniun .png" alt="Titan tự nhiên">
+                            <div>
+                                <div>Titan tự nhiên</div>
+                                <span class="c-price">34.990.000₫</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="promo-section">
+                        <div class="promo-section-title"><i class="fas fa-tags"></i> Khuyến mãi đi kèm</div>
+                        <ul class="promo-list">
+                            <li>Đặc quyền hỗ trợ lên đến 3 triệu khi thu cũ lên đổi iPhone <a href="#">xem chi tiết ›</a></li>
+                            <li>Trả góp 0% lãi suất, tối đa 12 tháng, trả trước từ 10% qua CTTC hoặc 0đ qua thẻ tín dụng <a href="#">xem chi tiết ›</a></li>
+                            <li>Tặng Sim/Esim 5G VNSKY, có ngay 3GB data/ngày+500 phút gọi Mobifone &amp; VNSKY, miễn phí 30 ngày đầu <a href="#">xem chi tiết ›</a></li>
+                            <li>Tặng PMH trị giá 500.000đ cho AIRPODS MỚI - không áp dụng kèm ưu đãi khác/ HSSV <a href="#">xem chi tiết ›</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="action-row">
+                        <button class="btn-add-cart" onclick="addToCart(1)">
+                            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+                        <button class="btn-buy-now" onclick="addToCart(1); toggleCart()">
+                            <i class="fas fa-bolt"></i> Mua ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPECS -->
+            <div class="specs-section" id="specs">
+                <h2>Thông số kỹ thuật</h2>
+                <table class="specs-table">
+                    <tr><td>Kích thước màn hình</td><td>6.9 inches</td></tr>
+                    <tr><td>Công nghệ màn hình</td><td><a href="#">Super Retina XDR OLED</a></td></tr>
+                    <tr><td>Camera sau</td><td>Camera chính: 48MP, f/1.78, 24mm, 2µm, chống rung quang học dịch chuyển cảm biến thế hệ thứ hai, Focus Pixels 100%<br>Telephoto 2x 12MP: 52mm, f/1.6<br>Camera góc siêu rộng: 48MP, 13mm, f/2.2, trường ảnh 120°</td></tr>
+                    <tr><td>Camera trước</td><td>12MP, f/1.9, Tự động lấy nét theo pha Focus Pixels</td></tr>
+                    <tr><td>Chipset</td><td>Apple A18 Pro</td></tr>
+                    <tr><td>Công nghệ NFC</td><td>Có</td></tr>
+                    <tr><td>Bộ nhớ trong</td><td>512 GB</td></tr>
+                    <tr><td>Thẻ SIM</td><td>Sim kép (nano-Sim và e-Sim) - Hỗ trợ 2 e-Sim</td></tr>
+                    <tr><td>Hệ điều hành</td><td>iOS 18</td></tr>
+                    <tr><td>Độ phân giải màn hình</td><td>2868 x 1320 pixels</td></tr>
+                    <tr><td>Tính năng màn hình</td><td>Dynamic Island · Màn hình Luôn Bật · ProMotion 120Hz · HDR · True Tone · Dải màu rộng P3 · Haptic Touch · Tỷ lệ tương phản 2.000.000:1</td></tr>
+                    <tr><td>Loại CPU</td><td>CPU 6 lõi: 2 lõi hiệu năng + 4 lõi hiệu suất</td></tr>
+                    <tr><td>Tương thích</td><td>Tương Thích Với Thiết Bị Trợ Thính</td></tr>
+                </table>
+            </div>
+
+            <!-- REVIEWS -->
+            <div class="reviews-section" id="reviews">
+                <h2>Đánh giá iPhone 16 Pro Max 512GB | Chính hãng VN/A</h2>
+                <div class="reviews-layout">
+                    <div class="reviews-summary">
+                        <div class="reviews-avg">4.9<span>/5</span></div>
+                        <div class="reviews-stars-big">★★★★★</div>
+                        <div class="reviews-total">40 lượt đánh giá</div>
+                        <div class="rating-bars">
+                            <div class="rating-bar-row"><span>5★</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span>36 đánh giá</span></div>
+                            <div class="rating-bar-row"><span>4★</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#8bc34a"></div></div><span>4 đánh giá</span></div>
+                            <div class="rating-bar-row"><span>3★</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span>0 đánh giá</span></div>
+                            <div class="rating-bar-row"><span>2★</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span>0 đánh giá</span></div>
+                            <div class="rating-bar-row"><span>1★</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span>0 đánh giá</span></div>
+                        </div>
+                        <button class="btn-write-review">Viết đánh giá</button>
+                    </div>
+                    <div class="reviews-by-category">
+                        <div class="review-cat-title">Đánh giá theo trải nghiệm</div>
+                        <div class="review-cat-grid">
+                            <div class="review-cat-item"><div class="rc-label">Hiệu năng</div><div class="rc-stars">★★★★★</div><div class="rc-score">5/5 (21 đánh giá)</div></div>
+                            <div class="review-cat-item"><div class="rc-label">Thời lượng pin</div><div class="rc-stars">★★★★★</div><div class="rc-score">5/5 (21 đánh giá)</div></div>
+                            <div class="review-cat-item"><div class="rc-label">Chất lượng camera</div><div class="rc-stars">★★★★★</div><div class="rc-score">5/5 (21 đánh giá)</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrapper">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">TN<span style="color:#ffe082">AT</span></span>
+                    <p>Hệ thống bán lẻ điện tử hàng đầu Việt Nam. Cam kết 100% hàng chính hãng, giá tốt nhất thị trường và dịch vụ hậu mãi tận tâm.</p>
+                    <div class="footer-socials">
+                        <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+                        <div class="social-btn"><i class="fab fa-youtube"></i></div>
+                        <div class="social-btn"><i class="fab fa-tiktok"></i></div>
+                        <div class="social-btn"><i class="fab fa-instagram"></i></div>
+                    </div>
+                </div>
+                <div class="footer-col"><h4>Dịch vụ</h4><ul><li>Tra cứu đơn hàng</li><li>Chính sách bảo hành</li><li>Hướng dẫn mua hàng</li><li>Trả góp 0%</li><li>Đổi trả trong 30 ngày</li></ul></div>
+                <div class="footer-col"><h4>Về TNAT</h4><ul><li>Giới thiệu</li><li>Hệ thống cửa hàng</li><li>Tuyển dụng</li><li>Tin tức công nghệ</li><li>Liên hệ hợp tác</li></ul></div>
+                <div class="footer-col"><h4>Liên hệ</h4><ul><li><i class="fas fa-phone"></i> 1800-TNAT</li><li><i class="fas fa-envelope"></i> support@tnat.vn</li><li><i class="fas fa-clock"></i> 8:00 – 22:00 mỗi ngày</li><li><i class="fas fa-map-marker-alt"></i> TP. Hồ Chí Minh</li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 TNAT Electronics. Bảo lưu mọi quyền.</span>
+                <span>Điều khoản · Bảo mật · Cookies</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+        <div class="cart-panel">
+            <div class="cart-head">
+                <h3><i class="fas fa-shopping-cart"></i> Giỏ hàng của bạn</h3>
+                <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-body" id="cartBody"></div>
+            <div class="cart-foot" id="cartFoot" style="display:none">
+                <div class="cart-total"><span>Tổng cộng:</span><span id="cartTotal">0₫</span></div>
+                <button class="btn-checkout" onclick="window.location.href='cart.html'" style="margin-bottom: 100px;">Đặt hàng ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox-overlay" id="lbOverlay">
+        <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+        <button class="lb-arrow lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="lb-arrow lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+        <div class="lb-counter" id="lbCounter">1 / 7</div>
+        <img id="lightboxImg" src="" alt="Xem ảnh lớn"/>
+        <div class="lb-strip" id="lbStrip"></div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- SCROLL TOP -->
+    <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+
+    const galleryData = [
+        { src: 'image/iphone-16-pro-max-titaniun .png', thumb: 'image/iphone-16-pro-max-titaniun .png' },
+        { src: 'image/product1/1.jpg',                  thumb: 'image/product1/1.jpg' },
+        { src: 'image/product1/2.jpg',                  thumb: 'image/product1/2.jpg' },
+        { src: 'image/product1/3.jpg',                  thumb: 'image/product1/3.jpg' },
+        { src: 'image/product1/4.jpg',                  thumb: 'image/product1/4.jpg' },
+        { src: 'image/product1/5.jpg',                  thumb: 'image/product1/5.jpg' },
+        { src: 'image/product1/6.jpg',                  thumb: 'image/product1/6.jpg' },
+    ];
+
+    let currentIdx = 0;
+
+    // ── Build thumbnails on load ─────────────────────
+    (function buildThumbs() {
+        const wrap = document.getElementById('galleryThumbs');
+        wrap.innerHTML = galleryData.map((img, i) => `
+            <div class="thumb ${i === 0 ? 'active' : ''}" data-idx="${i}" onclick="setImg(${i})">
+                <img src="${img.thumb}" alt="Ảnh ${i+1}" loading="lazy">
+            </div>
+        `).join('');
+    })();
+
+    // ── Switch main image (fade transition) ─────────
+    function setImg(idx) {
+        if (idx === currentIdx) return;
+        currentIdx = idx;
+
+        const wrap   = document.getElementById('galleryMain');
+        const mainEl = document.getElementById('mainImg');
+
+        wrap.classList.add('switching');          // fade out
+        setTimeout(() => {
+            mainEl.src = galleryData[idx].src;
+            wrap.classList.remove('switching');   // fade in
+        }, 200);
+
+        // update active thumb
+        document.querySelectorAll('.thumb').forEach((t, i) =>
+            t.classList.toggle('active', i === idx)
+        );
+
+        // sync lightbox strip if open
+        document.querySelectorAll('.lb-dot').forEach((d, i) =>
+            d.classList.toggle('active', i === idx)
+        );
+    }
+
+    // ── LIGHTBOX ─────────────────────────────────────
+    const lbOverlay = document.getElementById('lbOverlay');
+    const lbImg     = document.getElementById('lightboxImg');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbStrip   = document.getElementById('lbStrip');
+
+    function buildLbStrip() {
+        lbStrip.innerHTML = galleryData.map((img, i) => `
+            <div class="lb-dot ${i === currentIdx ? 'active' : ''}" onclick="lbGoTo(${i})">
+                <img src="${img.thumb}" alt="Ảnh ${i+1}" loading="lazy">
+            </div>
+        `).join('');
+    }
+
+    function updateLbCounter() {
+        lbCounter.textContent = `${currentIdx + 1} / ${galleryData.length}`;
+    }
+
+    function openLightbox(idx) {
+        currentIdx = idx;
+        lbImg.src = galleryData[idx].src;
+        updateLbCounter();
+        buildLbStrip();
+        lbOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lbOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function lbGoTo(idx) {
+        currentIdx = idx;
+        // quick swap anim
+        lbImg.classList.add('lb-switching');
+        setTimeout(() => {
+            lbImg.src = galleryData[idx].src;
+            lbImg.classList.remove('lb-switching');
+        }, 180);
+        updateLbCounter();
+        // sync strip dots
+        document.querySelectorAll('.lb-dot').forEach((d, i) =>
+            d.classList.toggle('active', i === idx)
+        );
+        // sync main gallery
+        document.querySelectorAll('.thumb').forEach((t, i) =>
+            t.classList.toggle('active', i === idx)
+        );
+        document.getElementById('mainImg').src = galleryData[idx].src;
+    }
+
+    function lbNav(dir) {
+        lbGoTo((currentIdx + dir + galleryData.length) % galleryData.length);
+    }
+
+    // Event listeners
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lbPrev').onclick  = (e) => { e.stopPropagation(); lbNav(-1); };
+    document.getElementById('lbNext').onclick  = (e) => { e.stopPropagation(); lbNav(+1); };
+    lbOverlay.onclick = (e) => { if (e.target === lbOverlay) closeLightbox(); };
+
+    document.addEventListener('keydown', e => {
+        if (!lbOverlay.classList.contains('open')) return;
+        if (e.key === 'Escape')     closeLightbox();
+        if (e.key === 'ArrowRight') lbNav(+1);
+        if (e.key === 'ArrowLeft')  lbNav(-1);
+    });
+
+    // Touch/swipe support on lightbox
+    let lbTouchX = null;
+    lbOverlay.addEventListener('touchstart', e => { lbTouchX = e.touches[0].clientX; });
+    lbOverlay.addEventListener('touchend',   e => {
+        if (lbTouchX === null) return;
+        const dx = e.changedTouches[0].clientX - lbTouchX;
+        if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1);
+        lbTouchX = null;
+    });
+
+    // ── Option selector (storage / color) ────────────
+    function selectOpt(el, group) {
+        el.closest('.options-row')
+          .querySelectorAll(group === 'storage' ? '.opt-btn' : '.color-opt')
+          .forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+    }
+    </script>
+</body>
+</html>
