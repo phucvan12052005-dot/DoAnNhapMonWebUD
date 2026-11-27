@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giỏ hàng - TNAT</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-    <script src="main.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
     <style>
     /* =========================================================
        CART PAGE STYLES
@@ -506,11 +506,7 @@
             <span><i class="fas fa-phone"></i> 1800-1234 (Miễn phí)</span>
             <span><i class="fas fa-map-marker-alt"></i> 180 Cao lỗ, Quận 8, TP. HCM</span>
         </div>
-        <div class="topbar-right">
-            <a href="login-form.html"><i class="fas fa-user"></i> Đăng nhập</a>
-            <a href="register-form.html"><i class="fas fa-user-plus"></i> Đăng ký</a>
-            <a href="#"><i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
-        </div>
+        <div class="topbar-right" data-auth-links></div>
     </div>
 </div>
 
@@ -535,10 +531,7 @@
                 <span>Giỏ hàng</span>
                 <div class="cart-badge" id="cartBadge">0</div>
             </div>
-            <a href="#" class="hdr-btn">
-                <i class="fas fa-user"></i>
-                <span>Tài khoản</span>
-            </a>
+            <div class="account-widget" data-account-widget></div>
         </div>
     </div>
 </header>

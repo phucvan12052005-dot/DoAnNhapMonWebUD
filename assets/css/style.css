@@ -144,15 +144,18 @@ header{
     display: flex;
     background: white;
     border-radius: var(--radius-sm);
-    overflow: hidden;
-    border:  2px solid var(--primary-mid);
-    transition: border 0.2s;
+    overflow: visible;
+    border: 2px solid var(--primary-mid);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    position: relative;
 }
 .search-bar:focus-within{
-    border-color: var(--white);
+    border-color: var(--primary);
 }
 .search-bar input{
     flex: 1;
+    border-radius: var(--radius);
     border: none;
     outline: none;
     padding: 10px 16px;
@@ -162,6 +165,7 @@ header{
 }
 .search-bar button{
     background: var(--accent);
+    border-radius: var(--radius-sm);
     border: none;
     padding:  0 20px;
     cursor: pointer;
@@ -172,6 +176,39 @@ header{
 .search-bar button:hover{
     background: var(--accent2);
 }
+.search-bar .search-suggestions{
+    position:absolute;
+    z-index:1100;
+    top:calc(100% + 6px);
+    left:-2px;
+    right:-2px;
+    max-height:360px;
+    overflow-y:auto;
+    background:var(--primary-light);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    box-shadow:0 8px 24px rgba(21,101,192,.18);
+}
+.search-suggestions[hidden]{display:none;}
+.search-bar .search-suggestion{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:10px 13px;
+    border:0;
+    background:var(--primary-light);
+    color:#000;
+    text-align:left;
+    font:inherit;
+    cursor:pointer;
+}
+.search-bar .search-suggestion + .search-suggestion{border-top:1px solid #eef3f9;}
+.search-bar .search-suggestion:hover,.search-bar .search-suggestion.active{background:var(--primary-light);}
+.search-suggestion img{width:42px;height:42px;object-fit:contain;flex:none;}
+.search-suggestion-copy{min-width:0;display:grid;gap:3px;}
+.search-suggestion-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.search-bar .search-suggestion-meta{font-size:11px;color:#000;}
 
 /*header actions*/
 .header-actions{
@@ -216,6 +253,57 @@ Dịch ra là huy hiệu giỏ hàng */
     justify-content: center;    
     align-items: center;
 }
+.account-widget{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    max-width:220px;
+    color:#fff;
+}
+.account-widget > .account-logout{
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:7px;
+    padding:8px 10px;
+    background:#fff;
+    color:var(--primary-dark);
+    font:600 12px 'Be Vietnam Pro',sans-serif;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .2s,color .2s,transform .2s;
+}
+.account-widget > .account-logout:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+    transform:translateY(-1px);
+}
+.account-page{max-width:760px;margin:36px auto 64px;padding:0 20px;}
+.account-back{display:inline-block;margin-bottom:16px;color:var(--primary-dark);font-size:13px;font-weight:600;}
+.account-back i{margin-right:6px;}
+.account-card{padding:30px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+.account-heading{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.account-avatar{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);font-size:22px;}
+.account-heading h1{font-size:22px;color:var(--primary-dark);}
+.account-heading p{margin-top:3px;color:var(--text-sub);font-size:13px;}
+#accountForm{display:grid;gap:9px;}
+#accountForm label{margin-top:7px;font-size:13px;font-weight:600;}
+#accountForm input{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);font:inherit;outline:none;}
+#accountForm input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(33,150,243,.12);}
+.account-buttons{display:flex;gap:10px;margin-top:12px;}
+.account-save,.account-logout-page{border:0;border-radius:var(--radius-sm);padding:11px 18px;font:600 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;}
+.account-save{background:var(--primary);color:#fff;}
+.account-save:hover{background:var(--primary-dark);}
+.account-save:disabled{opacity:.6;cursor:wait;}
+.account-logout-page{background:#fff1ed;color:#d84315;}
+.account-logout-page:hover{background:#ffe0d6;}
+.account-message{display:none;padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;}
+.account-message.success,.account-message.error{display:block;}
+.account-message.success{color:#067647;background:#ecfdf3;}
+.account-message.error{color:#b42318;background:#fef3f2;}
+.search-status{margin:10px 0;color:var(--text-sub);font-size:13px;}
+.search-status:empty{display:none;}
+.search-status strong{color:var(--primary-dark);}
+.search-empty{grid-column:1/-1;text-align:center;color:var(--text-sub);padding:40px 16px;}
 
 /*NAVIGATION*/
 nav{
@@ -291,8 +379,7 @@ có thể coi như thẻ bao ngoài */
     border-bottom: none;
 }
 .cat-item:hover{
-    background: rgb(24, 212, 74);
-    color: rgb(239, 233, 233);
+    background: var(--primary-mid);
     padding-left: 20px;
     text-decoration: solid;
 }
@@ -395,7 +482,7 @@ có thể coi như thẻ bao ngoài */
 }
 .slide-dots{
     position: absolute;
-    bottom: 14px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -660,11 +747,13 @@ có thể coi như thẻ bao ngoài */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 360px;
     gap: 14px;
     margin-bottom: 32px;
 }
 /* .product-card: tạo một thẻ sản phẩm, thường được sử dụng để hiển thị thông tin về một sản phẩm cụ thể, bao gồm hình ảnh, tên, giá cả và các chi tiết khác. */
 .product-card {
+    height: 360px;
     background: white;
     border-radius: var(--radius);
     overflow: hidden;
@@ -751,9 +840,19 @@ có thể coi như thẻ bao ngoài */
 .card-stars { color: #ffc107; font-size: 11px; }
 .card-stars span { color: var(--text-sub); margin-left: 4px; }
 .card-add-btn {
-    width: 100%;
-    margin-top: 10px;
-    padding: 8px;
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: auto;
+    height: 38px;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
     background: var(--primary-light);
     color: var(--primary-dark);
     border: 1.5px solid var(--primary-mid);
@@ -928,7 +1027,7 @@ footer {
     white-space: nowrap;
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
-.toast.success { background: #2e7d32; }
+.toast.success { background: var(--primary-mid); }
 
 /*SCROLL TOP*/
 .scroll-top {
@@ -1062,5 +1161,9 @@ footer {
     .promo-bar { grid-template-columns: 1fr 1fr; }
     .header-inner { gap: 10px; }
     .hdr-btn span { display: none; }
+    .account-widget .hdr-btn span { display: block; }
     .topbar-left { display: none; }
+    .account-page{margin:22px auto 40px;padding:0 14px;}
+    .account-card{padding:20px 16px;}
+    .account-heading h1{font-size:19px;}
 }

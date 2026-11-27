@@ -151,3 +151,24 @@
     cursor: pointer;
     margin-top: 10px;
 }
+
+.auth-message {
+    display: none;
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+.auth-message.error,
+.auth-message.success { display: block; }
+.auth-message.error { color: #b42318; background: #fef3f2; }
+.auth-message.success { color: #067647; background: #ecfdf3; }
+.btn-google:disabled,
+.btn-facebook:disabled { cursor: not-allowed; opacity: .6; }
+
+@media (max-width: 768px) {
+    .login-layout { grid-template-columns: 1fr; margin: 0 12px; padding: 16px; }
+    .login-layout > div:first-child { margin-bottom: 12px; }
+    .login-form { width: 100%; }
+}

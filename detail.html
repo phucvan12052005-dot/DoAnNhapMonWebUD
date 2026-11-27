@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>iPhone 16 Pro Max 512GB Titanium - TNAT</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <script src="main.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
     <style>
         /* ===== PRODUCT DETAIL PAGE ===== */
         .breadcrumb {
@@ -459,6 +459,10 @@
             border: 1px solid var(--border); padding: 28px; margin-bottom: 32px;
         }
         .reviews-section h2 { margin-bottom: 24px; }
+        .detail-summary { color: #333; font-size: 13px; line-height: 1.7; margin: 0 0 8px; }
+        .detail-source { color: var(--text-sub); font-size: 12px; margin: 0; }
+        .detail-source a { color: var(--primary); font-weight: 600; }
+        .review-data-note { color: var(--text-sub); font-size: 13px; line-height: 1.6; margin: 12px 0; }
         .reviews-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
         .reviews-summary { text-align: center; }
         .reviews-avg { font-size: 56px; font-weight: 800; color: var(--text); line-height: 1; }
@@ -505,11 +509,7 @@
                 <span><i class="fas fa-phone"></i> 1800-1234 (Miễn phí)</span>
                 <span><i class="fas fa-map-marker-alt"></i> 180 Cao lỗ, Quận 8, TP. HCM</span>
             </div>
-            <div class="topbar-right">
-                <a href="login-form.html"><i class="fas fa-user"></i> Đăng nhập</a>
-                <a href="register-form.html"><i class="fas fa-user-plus"></i> Đăng ký</a>
-                <a href="#"><i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
-            </div>
+            <div class="topbar-right" data-auth-links></div>
         </div>
     </div>
 
@@ -534,10 +534,7 @@
                     <span>Giỏ hàng</span>
                     <div class="cart-badge" id="cartBadge">0</div>
                 </div>
-                <a href="#" class="hdr-btn">
-                    <i class="fas fa-user"></i>
-                    <span>Tài khoản</span>
-                </a>
+                <div class="account-widget" data-account-widget></div>
             </div>
         </div>
     </header>
@@ -575,7 +572,7 @@
 
                     <div class="gallery-main" id="galleryMain" onclick="openLightbox(currentIdx)">
                         <span class="gallery-badge">Mới</span>
-                        <img id="mainImg" src="image/iphone-16-pro-max-titaniun .png" alt="iPhone 16 Pro Max"/>
+                        <img id="mainImg" src="assets/images/iphone-16-pro-max-titaniun .png" alt="iPhone 16 Pro Max"/>
                         <div class="gallery-zoom-hint"><i class="fas fa-search-plus"></i></div>
                     </div>
 
@@ -623,21 +620,21 @@
                     <div class="options-label">Màu sắc</div>
                     <div class="options-row" id="colorOpts">
                         <button class="color-opt active" onclick="selectOpt(this,'color')">
-                            <img src="image/product1/8.jpg" alt="Titan đen">
+                            <img src="assets/images/product1/8.jpg" alt="Titan đen">
                             <div>
                                 <div>Titan đen</div>
                                 <span class="c-price">34.990.000₫</span>
                             </div>
                         </button>
                         <button class="color-opt" onclick="selectOpt(this,'color')">
-                            <img src="image/product1/7.jpg" alt="Titan sa mạc">
+                            <img src="assets/images/product1/7.jpg" alt="Titan sa mạc">
                             <div>
                                 <div>Titan sa mạc</div>
                                 <span class="c-price">35.990.000₫</span>
                             </div>
                         </button>
                         <button class="color-opt" onclick="selectOpt(this,'color')">
-                            <img src="image/iphone-16-pro-max-titaniun .png" alt="Titan tự nhiên">
+                            <img src="assets/images/iphone-16-pro-max-titaniun .png" alt="Titan tự nhiên">
                             <div>
                                 <div>Titan tự nhiên</div>
                                 <span class="c-price">34.990.000₫</span>
@@ -648,10 +645,10 @@
                     <div class="promo-section">
                         <div class="promo-section-title"><i class="fas fa-tags"></i> Khuyến mãi đi kèm</div>
                         <ul class="promo-list">
-                            <li>Đặc quyền hỗ trợ lên đến 3 triệu khi thu cũ lên đổi iPhone <a href="#">xem chi tiết ›</a></li>
-                            <li>Trả góp 0% lãi suất, tối đa 12 tháng, trả trước từ 10% qua CTTC hoặc 0đ qua thẻ tín dụng <a href="#">xem chi tiết ›</a></li>
-                            <li>Tặng Sim/Esim 5G VNSKY, có ngay 3GB data/ngày+500 phút gọi Mobifone &amp; VNSKY, miễn phí 30 ngày đầu <a href="#">xem chi tiết ›</a></li>
-                            <li>Tặng PMH trị giá 500.000đ cho AIRPODS MỚI - không áp dụng kèm ưu đãi khác/ HSSV <a href="#">xem chi tiết ›</a></li>
+                            <li>Đặc quyền hỗ trợ lên đến 3 triệu khi thu cũ lên đổi iPhone</li>
+                            <li>Trả góp 0% lãi suất, tối đa 12 tháng, trả trước từ 10% qua CTTC hoặc 0đ qua thẻ tín dụng</a></li>
+                            <li>Tặng Sim/Esim 5G VNSKY, có ngay 3GB data/ngày+500 phút gọi Mobifone &amp; VNSKY, miễn phí 30 ngày đầu</li>
+                            <li>Tặng PMH trị giá 500.000đ cho AIRPODS MỚI - không áp dụng kèm ưu đãi khác/ HSSV</li>
                         </ul>
                     </div>
 
@@ -776,14 +773,14 @@
 
     <script>
 
-    const galleryData = [
-        { src: 'image/iphone-16-pro-max-titaniun .png', thumb: 'image/iphone-16-pro-max-titaniun .png' },
-        { src: 'image/product1/1.jpg',                  thumb: 'image/product1/1.jpg' },
-        { src: 'image/product1/2.jpg',                  thumb: 'image/product1/2.jpg' },
-        { src: 'image/product1/3.jpg',                  thumb: 'image/product1/3.jpg' },
-        { src: 'image/product1/4.jpg',                  thumb: 'image/product1/4.jpg' },
-        { src: 'image/product1/5.jpg',                  thumb: 'image/product1/5.jpg' },
-        { src: 'image/product1/6.jpg',                  thumb: 'image/product1/6.jpg' },
+    let galleryData = [
+        { src: 'assets/images/iphone-16-pro-max-titaniun .png', thumb: 'assets/images/iphone-16-pro-max-titaniun .png' },
+        { src: 'assets/images/product1/1.jpg',                  thumb: 'assets/images/product1/1.jpg' },
+        { src: 'assets/images/product1/2.jpg',                  thumb: 'assets/images/product1/2.jpg' },
+        { src: 'assets/images/product1/3.jpg',                  thumb: 'assets/images/product1/3.jpg' },
+        { src: 'assets/images/product1/4.jpg',                  thumb: 'assets/images/product1/4.jpg' },
+        { src: 'assets/images/product1/5.jpg',                  thumb: 'assets/images/product1/5.jpg' },
+        { src: 'assets/images/product1/6.jpg',                  thumb: 'assets/images/product1/6.jpg' },
     ];
 
     let currentIdx = 0;
@@ -910,5 +907,6 @@
         el.classList.add('active');
     }
     </script>
+    <script src="assets/js/detail-page.js" defer></script>
 </body>
 </html>

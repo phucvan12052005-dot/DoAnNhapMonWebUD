@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản - TNAT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/account.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner"><div class="topbar-left"><span>TNAT - Cửa hàng điện tử</span></div><div class="topbar-right" data-auth-links></div></div></div>
+  <header><div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-bolt"></i></div><span class="logo-text">TN<span>AT</span></span></a>
+    <div class="search-bar"><input type="text" placeholder="Tìm kiếm sản phẩm..." id="searchInput"><button onclick="handleSearch()"><i class="fas fa-search"></i></button></div>
+    <div class="header-actions">
+      <a href="location.html" class="hdr-btn"><i class="fas fa-map-marker-alt"></i><span>Cửa hàng</span></a>
+      <a href="cart.html" class="hdr-btn"><i class="fas fa-shopping-cart"></i><span>Giỏ hàng</span><div class="cart-badge" id="cartBadge">0</div></a>
+      <div class="account-widget" data-account-widget></div>
+    </div>
+  </div></header>
+  <main class="account-page">
+    <a href="index.html" class="account-back"><i class="fas fa-arrow-left"></i> Tiếp tục mua sắm</a>
+    <section class="account-card">
+      <div class="account-heading"><div class="account-avatar"><i class="fas fa-user"></i></div><div><h1>Thông tin tài khoản</h1><p>Cập nhật thông tin liên hệ của bạn</p></div></div>
+      <form id="accountForm">
+        <label for="accountName">Họ và tên</label><input id="accountName" name="name" autocomplete="name" required>
+        <label for="accountPhone">Số điện thoại</label><input id="accountPhone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="accountEmail">Email</label><input id="accountEmail" name="email" type="email" autocomplete="email" required>
+        <p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
+        <div class="account-buttons"><button class="account-save" type="submit">Lưu thay đổi</button><button class="account-logout-page" id="accountLogout" type="button">Đăng xuất</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

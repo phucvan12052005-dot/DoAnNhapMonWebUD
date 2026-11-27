@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TNAT - Cửa hàng điện tử chính hãng</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <script src="main.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </head>
 <body>
     <div class="topbar">
@@ -17,11 +17,7 @@
                 <span><i class="fas fa-map-marker-alt"></i> 180 Cao lỗ, Quận 8, TP. HCM</span>
             </div>
 
-            <div class="topbar-right">
-                <a href="login-form.html"> <i class="fas fa-user"></i> Đăng nhập</a>
-                <a href="register-form.html"> <i class="fas fa-user-plus"></i> Đăng ký</a>
-                <a href="#"> <i class="fas fa-file-alt"></i> Tra cứu đơn hàng</a>
-            </div>
+            <div class="topbar-right" data-auth-links></div>
         </div>
     </div>
 
@@ -32,9 +28,10 @@
                 <span class="logo-text">TN<span>AT</span></span>
             </a>
 
-            <div class="search-bar">
-                <input type="text" placeholder="Tìm kiếm Điện thoại, Laptop, Tai nghe..." id="searchInput"/>
+            <div class="search-bar" role="search">
+                <input type="text" placeholder="Tìm kiếm Điện thoại, Laptop, Tai nghe..." id="searchInput" autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false"/>
                 <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+                <div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div>
             </div>
 
             <div class="header-actions">
@@ -47,10 +44,7 @@
                     <span>Giỏ hàng</span>
                     <div class="cart-badge" id="cartBadge">0</div>
                 </div>
-                <a href="#" class="hdr-btn">
-                    <i class="fas fa-user"></i>
-                    <span>Tài khoản</span>
-                </a>
+                <div class="account-widget" data-account-widget></div>
             </div>
         </div>
     </header>
@@ -91,7 +85,7 @@
                                 <div class="slide-price">Từ 34.990.000đ</div>
                                 <button class="btn-buy">Mua ngay</button>
                             </div>
-                            <img class="slide-img" src="image/iphone16_PNG5.png" alt="iPhone 16 Pro Max">
+                            <img class="slide-img" src="assets/images/iphone16_PNG5.png" alt="iPhone 16 Pro Max">
                         </div>
                         
                         <div class="slide">
@@ -102,7 +96,7 @@
                                 <div class="slide-price">Giảm còn 19.990.000đ</div>
                                 <button class="btn-buy">Mua ngay</button>
                             </div>
-                            <img class="slide-img" src="image/samsung-galaxy-s25-ultra.jpg" alt="Samsung Galaxy S23 Ultra">
+                            <img class="slide-img" src="assets/images/samsung-galaxy-s25-ultra.jpg" alt="Samsung Galaxy S23 Ultra">
                         </div>
                         
                         <div class="slide" style="background: linear-gradient(135deg, #1b5e20 0%, #388e3c 60%, #66bb6a 100%);">
@@ -113,7 +107,7 @@
                                 <div class="slide-price">Từ 27.990.000₫</div>
                                 <button class="btn-buy">Mua ngay</button>
                             </div>
-                            <img class="slide-img" src="image/maxresdefault.jpg" alt="MacBook M3" style="border-radius: 10px;" />
+                            <img class="slide-img" src="assets/images/maxresdefault.jpg" alt="MacBook M3" style="border-radius: 10px;" />
                         </div>
                         
                         <div class="slide-dots" id="slideDots"></div>
@@ -197,7 +191,7 @@
 
                 <div class="products-section">
                 <div class="section-header">
-                    <div class="section-title">Điện thoại nổi bật</div>
+                    <div class="section-title">Sản phẩm nổi bật</div>
                     <div class="see-all">Xem tất cả <i class="fas fa-chevron-right"></i></div>
                 </div>
                 <div class="filter-tabs" id="filterTabs">
@@ -207,6 +201,7 @@
                     <div class="filter-tab" onclick="filterProducts('tablet', this)">Máy tính bảng</div>
                     <div class="filter-tab" onclick="filterProducts('audio', this)">Tai nghe</div>
                 </div>
+                <div class="search-status" id="searchStatus" aria-live="polite"></div>
                 <div class="product-grid" id="productGrid"></div>
             </div>
         </div> 
